@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Get in touch with Netrunner Builds. Questions, build requests, upgrade quotes, or anything else. North Texas veteran-owned service. Response within 24 to 28 hours.">
+<meta name="description" content="Get in touch with Netrunner Builds. Questions, build requests, upgrade quotes, or anything else. North Texas veteran-owned service. Response within 24 to 48 hours.">
 <meta property="og:title" content="Get in Touch · Netrunner Builds">
-<meta property="og:description" content="Questions, build requests, upgrade quotes, or anything else. I get back to everyone within 24 to 28 hours.">
+<meta property="og:description" content="Questions, build requests, upgrade quotes, or anything else. I get back to everyone within 24 to 48 hours.">
 <meta property="og:image" content="%%SITE_URL%%/netrunner_logo.png">
 <meta property="og:url" content="%%SITE_URL%%/request.html">
 <meta property="og:type" content="website">
@@ -25,15 +25,11 @@
 <div class="sec" style="max-width:760px;padding-top:3.5rem;">
   <div class="sec-lbl">Let&rsquo;s Talk</div>
   <h2 class="sec-title">Get in <span>Touch</span></h2>
-  <p class="sec-sub">Questions, build requests, upgrade quotes, or just not sure where to start. Fill out the form and I&rsquo;ll get back to you within 24-28 hours.</p>
+  <p class="sec-sub">Questions, build requests, upgrade quotes, or just not sure where to start. Fill out the form and I&rsquo;ll get back to you within 24-48 hours.</p>
 
   <div class="build-summ" id="build-summ-wrap">
     <h4 id="summ-heading">Your Request</h4>
     <div id="summ-rows"><div class="summ-row"><span style="color:var(--mut)">No build configured yet. Tell me what you&rsquo;re looking for in the notes below, or <a href="build.html">try the PC Builder Tool first</a>.</span></div></div>
-  </div>
-
-  <div class="parts-note" id="promo-note" style="display:none;background:rgba(255,45,120,.08);border:1px solid rgba(255,45,120,.3);">
-    <b>&#127881; Labor Day Sale applied:</b> 25% off labor on this request. I&rsquo;ll apply the discount when I send your quote.
   </div>
 
   <div class="parts-note" style="display:block;">
@@ -45,7 +41,6 @@
       <input type="hidden" name="build_summary" id="hid-summary">
       <input type="hidden" name="request_type" id="hid-type" value="">
       <input type="hidden" name="use_case" id="hid-uc">
-      <input type="hidden" name="promo_code" id="hid-promo" value="">
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <div class="fg">
         <label for="contact-reason">What can I help you with? *</label>
@@ -103,7 +98,7 @@
   <div class="success-wrap" id="success-wrap">
     <div class="suc-icon">&#10004;&#65039;</div>
     <div class="suc-h3">Request Sent!</div>
-    <p class="suc-p">I&rsquo;ll get back to you within <b>24-28 hours</b>. Talk soon.</p>
+    <p class="suc-p">I&rsquo;ll get back to you within <b>24-48 hours</b>. Talk soon.</p>
     <a href="index.html" class="btn btn-secondary" style="margin-top:1.5rem;display:inline-flex;">Back to Home</a>
   </div>
 </div>
@@ -130,18 +125,11 @@ function loadFromURL(){
   var p=new URLSearchParams(window.location.search);
   var type=p.get('type');
   var tier=p.get('tier');
-  var promo=p.get('promo');
   var budget=p.get('budget');
   var rows=[];
   var parts=[];
   if(budget)document.getElementById('fbudget').value=budget.slice(0,40);
 
-  if(promo==='laborday2026'){
-    var pn=document.getElementById('promo-note');
-    if(pn)pn.style.display='block';
-    var hp=document.getElementById('hid-promo');
-    if(hp)hp.value='LABORDAY2026 (25% off labor)';
-  }
 
   if(!type&&!tier){
     document.getElementById('build-summ-wrap').style.display='none';
