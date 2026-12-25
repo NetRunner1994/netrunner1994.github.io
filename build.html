@@ -32,7 +32,6 @@
 <nav>
   <div class="nav-i">
     <a href="index.html" class="nav-logo"><img src="netrunner_logo.webp" alt="Netrunner Builds" style="height:32px;width:32px;object-fit:contain;border-radius:6px;margin-right:.45rem;vertical-align:middle;" width="32" height="32" decoding="async">Netrunner<span style="color:var(--cyan)"> Builds</span></a>
-    <a href="mailto:cadidts17@gmail.com?subject=Netrunner%20Builds%20Inquiry" class="nav-phone">&#9993;&#65039; cadidts17@gmail.com</a>
     <button class="nav-burger" id="nav-burger" onclick="toggleNav()" aria-label="Toggle navigation menu">&#9776;</button>
     <ul class="nav-links" role="list">
       <li><a href="index.html" >Home</a></li>
@@ -331,7 +330,7 @@
     <div>
       <div class="ft-brand"><img src="netrunner_logo.webp" alt="Netrunner Builds" style="height:28px;width:28px;object-fit:contain;border-radius:5px;margin-right:.4rem;vertical-align:middle;" width="28" height="28" decoding="async" loading="lazy">Netrunner<span style="color:var(--cyan)"> Builds</span></div>
       <div class="ft-tag">Custom PC builds out of Melissa, TX. Veteran owned, one person operation. I come to you, build it, test it, and actually answer my messages after.</div>
-      <a href="mailto:cadidts17@gmail.com?subject=Netrunner%20Builds%20Inquiry" class="ft-phone">&#9993;&#65039; cadidts17@gmail.com</a>
+      <a href="request.html" class="ft-phone">&#9993;&#65039; Send me a message</a>
       <div class="pay-badges"><span class="pay-b">Zelle</span><span class="pay-b">Venmo</span><span class="pay-b">PayPal</span><span class="pay-b">Cash</span></div>
     </div>
     <div class="ft-col">
@@ -711,7 +710,7 @@ function printPartsList(){
   h+='@media print{.pbtn{display:none;}}';
   h+='</style></head><body>';
   h+='<h1>Parts List · Netrunner Builds</h1>';
-  h+='<div class="meta">Generated '+date+' &nbsp;&bull;&nbsp; cadidts17@gmail.com &nbsp;&bull;&nbsp; https://netrunnerbuilds.com</div>';
+  h+='<div class="meta">Generated '+date+' &nbsp;&bull;&nbsp; https://netrunnerbuilds.com</div>';
   h+='<button class="pbtn" onclick="window.print()">&#128438; Print / Save as PDF</button>';
   h+='<table><thead><tr><th>Component</th><th>Part</th></tr></thead><tbody>';
   parts.forEach(function(p){
@@ -720,7 +719,7 @@ function printPartsList(){
   h+='</tbody></table>';
   if(ST.budget)h+='<div class="bud"><b>Budget:</b> '+esc(ST.budget)+'</div>';
   h+='<div class="warn"><b>Please read before you shop:</b><br>These are the parts for your custom PC build. You purchase the parts yourself (Amazon, Newegg, or Micro Center). Netrunner Builds handles assembly, cable management, stress testing, and on-site installation only. Labor fee is separate. Not sure everything fits your budget? Send me the list and I&rsquo;ll check it for you.</div>';
-  h+='<div class="ft">Assembled by Ismael Ruiz &bull; Marine Veteran &bull; Melissa, TX &bull; cadidts17@gmail.com</div>';
+  h+='<div class="ft">Assembled by Ismael Ruiz &bull; Marine Veteran &bull; Melissa, TX &bull; https://netrunnerbuilds.com/request.html</div>';
   h+='</body></html>';
   var w=window.open('','_blank');
   if(w){w.document.write(h);w.document.close();}else{showToast('Allow pop-ups to open the parts list.');}

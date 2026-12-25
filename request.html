@@ -32,7 +32,6 @@
 <nav>
   <div class="nav-i">
     <a href="index.html" class="nav-logo"><img src="netrunner_logo.webp" alt="Netrunner Builds" style="height:32px;width:32px;object-fit:contain;border-radius:6px;margin-right:.45rem;vertical-align:middle;" width="32" height="32" decoding="async">Netrunner<span style="color:var(--cyan)"> Builds</span></a>
-    <a href="mailto:cadidts17@gmail.com?subject=Netrunner%20Builds%20Inquiry" class="nav-phone">&#9993;&#65039; cadidts17@gmail.com</a>
     <button class="nav-burger" id="nav-burger" onclick="toggleNav()" aria-label="Toggle navigation menu">&#9776;</button>
     <ul class="nav-links" role="list">
       <li><a href="index.html" >Home</a></li>
@@ -136,7 +135,7 @@
     <div>
       <div class="ft-brand"><img src="netrunner_logo.webp" alt="Netrunner Builds" style="height:28px;width:28px;object-fit:contain;border-radius:5px;margin-right:.4rem;vertical-align:middle;" width="28" height="28" decoding="async" loading="lazy">Netrunner<span style="color:var(--cyan)"> Builds</span></div>
       <div class="ft-tag">Custom PC builds out of Melissa, TX. Veteran owned, one person operation. I come to you, build it, test it, and actually answer my messages after.</div>
-      <a href="mailto:cadidts17@gmail.com?subject=Netrunner%20Builds%20Inquiry" class="ft-phone">&#9993;&#65039; cadidts17@gmail.com</a>
+      <a href="request.html" class="ft-phone">&#9993;&#65039; Send me a message</a>
       <div class="pay-badges"><span class="pay-b">Zelle</span><span class="pay-b">Venmo</span><span class="pay-b">PayPal</span><span class="pay-b">Cash</span></div>
     </div>
     <div class="ft-col">
@@ -260,13 +259,13 @@ function handleSubmit(e){
       }else{
         btn.disabled=false;
         btn.textContent='Send It →';
-        alert('Something went wrong. Please email me at cadidts17@gmail.com.');
+        alert('Something went wrong. Please try again in a few minutes.');
       }
     })
     .catch(function(){
       btn.disabled=false;
       btn.textContent='Send It →';
-      alert('Could not send. Please email me at cadidts17@gmail.com.');
+      alert('Could not send. Check your internet connection and try again.');
     });
 }
 
