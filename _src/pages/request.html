@@ -57,6 +57,11 @@
           <option value="other">Something else</option>
         </select>
       </div>
+      <div class="fg">
+        <label for="fbudget" id="fbudget-lbl">How much are you willing to spend?</label>
+        <input type="text" name="budget" id="fbudget" inputmode="decimal" maxlength="40" placeholder="e.g. $1,500 (or &ldquo;not sure&rdquo;)" autocomplete="off">
+        <span style="font-size:.74rem;color:var(--mut);">Give me a number and I&rsquo;ll tell you exactly what it can get you.</span>
+      </div>
       <div class="form-grid">
         <div class="fg">
           <label for="fname">Full Name *</label>
@@ -112,8 +117,13 @@
 var CATS=['gpu','cpu','mobo','ram','storage','case','psu','cooler','fans'];
 var LABELS={gpu:'GPU',cpu:'CPU',mobo:'Motherboard',ram:'RAM',storage:'Storage','case':'Case',psu:'PSU',cooler:'CPU Cooler',fans:'Case Fans'};
 
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
 function updateContactContext(val){
   document.getElementById('hid-type').value=val;
+  var need=(val==='build'||val==='upgrade');
+  document.getElementById('fbudget').required=need;
+  document.getElementById('fbudget-lbl').textContent='How much are you willing to spend?'+(need?' *':'');
 }
 
 function loadFromURL(){
@@ -121,8 +131,10 @@ function loadFromURL(){
   var type=p.get('type');
   var tier=p.get('tier');
   var promo=p.get('promo');
+  var budget=p.get('budget');
   var rows=[];
   var parts=[];
+  if(budget)document.getElementById('fbudget').value=budget.slice(0,40);
 
   if(promo==='laborday2026'){
     var pn=document.getElementById('promo-note');
@@ -154,16 +166,16 @@ function loadFromURL(){
     if(cr2){cr2.value='build';updateContactContext('build');}
     var uc=p.get('uc');
     if(uc){
-      rows.push('<div class="summ-row"><span>Use Case</span><span class="summ-val">'+uc.charAt(0).toUpperCase()+uc.slice(1)+'</span></div>');
+      rows.push('<div class="summ-row"><span>Use Case</span><span class="summ-val">'+esc(uc.charAt(0).toUpperCase()+uc.slice(1))+'</span></div>');
       parts.push('Use Case: '+uc);
       document.getElementById('hid-uc').value=uc;
     }
-    rows.push('<div class="summ-row"><span>Budget Tier</span><span class="summ-val">'+tier.charAt(0).toUpperCase()+tier.slice(1)+'</span></div>');
+    rows.push('<div class="summ-row"><span>Build Level</span><span class="summ-val">'+esc(tier.charAt(0).toUpperCase()+tier.slice(1))+'</span></div>');
     parts.push('Tier: '+tier);
     CATS.forEach(function(c){
       var v=p.get(c);
       if(v){
-        rows.push('<div class="summ-row"><span>'+LABELS[c]+'</span><span class="summ-val">'+v+'</span></div>');
+        rows.push('<div class="summ-row"><span>'+LABELS[c]+'</span><span class="summ-val">'+esc(v)+'</span></div>');
         parts.push(LABELS[c]+': '+v);
       }
     });
@@ -188,13 +200,13 @@ function handleSubmit(e){
       }else{
         btn.disabled=false;
         btn.textContent='Send It →';
-        alert('Something went wrong. Please call us at %%PHONE%%.');
+        alert('Something went wrong. Please email me at %%EMAIL%%.');
       }
     })
     .catch(function(){
       btn.disabled=false;
       btn.textContent='Send It →';
-      alert('Could not send. Please call us at %%PHONE%%.');
+      alert('Could not send. Please email me at %%EMAIL%%.');
     });
 }
 

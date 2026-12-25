@@ -231,7 +231,7 @@ const QUESTIONS = [
   },
   {
     id: 'budget',
-    text: "What's your total parts budget?",
+    text: "How much are you willing to spend on a PC?",
     options: [
       { value: 'low',   icon: '💵',     label: 'Under $1,200',    sub: 'Entry build: everyday tasks and casual gaming' },
       { value: 'mid',   icon: '💵💵',   label: '$1,200-$2,000', sub: 'Sweet spot: great 1080p, solid 1440p gaming' },
@@ -263,7 +263,6 @@ const QUESTIONS = [
 const RESULTS = {
   budget_entry: {
     tier: 'Entry Level', name: 'The Ghost Protocol',
-    budget: 'Estimated total: ~$950-$1,300',
     desc: 'A solid entry-level machine for everyday computing and casual gaming. Handles most modern games at 1080p on high settings without breaking the bank.',
     specs: [
       { key: 'CPU', val: 'AMD Ryzen 5 5600' }, { key: 'GPU', val: 'AMD RX 9060 XT 8GB' },
@@ -275,7 +274,6 @@ const RESULTS = {
   },
   mid_sweet: {
     tier: 'Mid-Range', name: 'The Neural Link',
-    budget: 'Estimated total: ~$1,750-$2,200',
     desc: 'The sweet spot. This build runs 1080p at max settings and handles 1440p gaming comfortably. Built on AMD\'s latest platform for 3-5 years of relevance before any upgrade is needed.',
     specs: [
       { key: 'CPU', val: 'AMD Ryzen 5 9600X' }, { key: 'GPU', val: 'AMD RX 9070 16GB' },
@@ -287,7 +285,6 @@ const RESULTS = {
   },
   high_perf: {
     tier: 'High Performance', name: 'The Icepick',
-    budget: 'Estimated total: ~$2,500-$3,050',
     desc: 'No compromises on 1440p and very capable at 4K. Built for demanding games, high-refresh competitive play, and someone who wants serious headroom for the next 5+ years.',
     specs: [
       { key: 'CPU', val: 'AMD Ryzen 7 9700X' }, { key: 'GPU', val: 'AMD RX 9070 XT 16GB' },
@@ -299,7 +296,6 @@ const RESULTS = {
   },
   ultra_beast: {
     tier: 'High-End / Ultra', name: 'The Arasaka',
-    budget: 'Estimated total: ~$3,950-$4,600',
     desc: 'Maximum gaming performance. Built around the best gaming CPU available and a top-tier GPU. 4K at max settings, 240Hz 1440p, and no game will slow it down.',
     specs: [
       { key: 'CPU', val: 'AMD Ryzen 7 9800X3D' }, { key: 'GPU', val: 'NVIDIA RTX 5080 16GB' },
@@ -311,7 +307,6 @@ const RESULTS = {
   },
   work_light: {
     tier: 'Office / School', name: 'The Operative',
-    budget: 'Estimated total: ~$900-$1,250',
     desc: 'Fast, efficient, and reliable. Purpose-built for productivity: snappy boot times, multitasking across dozens of tabs, and handles everything Office 365, Zoom, and your browser can throw at it.',
     specs: [
       { key: 'CPU', val: 'AMD Ryzen 5 5600' }, { key: 'GPU', val: 'AMD RX 9060 XT 8GB' },
@@ -323,7 +318,6 @@ const RESULTS = {
   },
   creator: {
     tier: 'Creator Workstation', name: 'The Edit Suite',
-    budget: 'Estimated total: ~$3,400-$4,000',
     desc: 'Built for the grind. High core counts for rendering, 64GB of RAM for video timelines, and a top-tier GPU that handles both creative workloads and gaming when the work is done.',
     specs: [
       { key: 'CPU', val: 'AMD Ryzen 7 9700X' }, { key: 'GPU', val: 'NVIDIA RTX 5070 Ti 16GB' },
@@ -392,7 +386,7 @@ function showScan(){
     <div class="scan-screen">
       <div class="scan-label">// Analyzing build requirements</div>
       <div class="scan-bar-wrap"><div class="scan-fill"></div></div>
-      <div class="scan-status">Cross-referencing price/performance matrix...</div>
+      <div class="scan-status">Matching parts to your goals and budget...</div>
     </div>`;
   setTimeout(renderResult,1600);
 }
@@ -401,13 +395,15 @@ function renderResult(){
   const key=getResultKey(answers);
   const result=RESULTS[key];
   const build=QUIZ_TO_BUILD[key]||{uc:'gaming',tier:'mid'};
-  const builderURL='build.html?from_quiz=1&uc='+build.uc+'&tier='+build.tier;
+  const bq=QUESTIONS.find(q=>q.id==='budget');
+  const budgetLabel=((bq&&bq.options.find(o=>o.value===answers.budget))||{}).label||'';
+  const builderURL='build.html?from_quiz=1&uc='+build.uc+'&tier='+build.tier+(budgetLabel?'&budget='+encodeURIComponent(budgetLabel):'');
   document.getElementById('quiz-card').innerHTML=`
     <div class="result-block">
       <div class="result-header">
         <div class="tier-badge">// ${result.tier}</div>
         <h2>${result.name}</h2>
-        <div class="result-budget">${result.budget}</div>
+        ${budgetLabel?`<div class="result-budget">Your budget: ${budgetLabel}</div>`:''}
       </div>
       <p class="result-desc">${result.desc}</p>
       <div class="specs-grid">
