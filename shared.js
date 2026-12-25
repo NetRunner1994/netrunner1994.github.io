@@ -43,6 +43,8 @@
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   }
 
+  document.querySelectorAll('.cur-year').forEach(function(el){el.textContent=new Date().getFullYear();});
+
   document.querySelectorAll('.carousel-track').forEach(function(track){
     var slides=track.children.length;
     if(slides<2)return;

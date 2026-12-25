@@ -1,7 +1,5 @@
 {
-  "PHONE":           "(972) 391-7153",
-  "PHONE_RAW":       "9723917153",
-  "PHONE_TEL":       "+19723917153",
+  "EMAIL":           "cadidts17@gmail.com",
   "HOURS_WD":        "Mon-Fri: 9AM-7PM",
   "HOURS_WE":        "Sat &amp; Sun: By Appointment",
   "BUSINESS_NAME":   "Netrunner Builds",
@@ -9,7 +7,7 @@
   "STATE":           "TX",
   "ZIP":             "75454",
   "YEAR":            "2026",
-  "FOOTER_TAGLINE":  "Custom PC builds out of Melissa, TX. Veteran owned, one person operation. I come to you, build it, test it, and actually answer my phone after.",
+  "FOOTER_TAGLINE":  "Custom PC builds out of Melissa, TX. Veteran owned, one person operation. I come to you, build it, test it, and actually answer my messages after.",
   "CITIES_1":        "Melissa &middot; McKinney",
   "CITIES_2":        "Frisco &middot; Allen &middot; Prosper",
   "CITIES_3":        "Plano &middot; Celina &middot; + more",

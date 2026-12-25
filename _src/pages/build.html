@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Netrunner Builds PC Builder. Configure your custom PC build for North Texas. Interactive component picker with real time pricing and compatibility checking.">
+<meta name="description" content="Netrunner Builds PC Builder. Configure your custom PC build for North Texas. Interactive component picker with compatibility checking. Tell me your budget and I&rsquo;ll tell you what it can get you.">
 <meta property="og:title" content="PC Builder Tool · Netrunner Builds">
-<meta property="og:description" content="Free interactive PC builder for North Texas. Pick your parts, see real pricing, check compatibility. No experience needed.">
+<meta property="og:description" content="Free interactive PC builder for North Texas. Pick your parts, check compatibility, and tell me your budget. No experience needed.">
 <meta property="og:image" content="%%SITE_URL%%/netrunner_logo.png">
 <meta property="og:url" content="%%SITE_URL%%/build.html">
 <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
 <div class="modal-overlay" id="heads-up-modal">
   <div class="modal-box">
     <b style="color:#FCEE0A;font-size:1rem;">&#128296; Quick heads-up before you dive in</b>
-    <p style="margin-top:.75rem;">This builder is completely free to use, with no sign up and no pressure. Put a build together and see what it costs. If you like what you see, just hit &ldquo;Request This Build&rdquo; when you&rsquo;re done and I&rsquo;ll take it from there.</p>
+    <p style="margin-top:.75rem;">This builder is completely free to use, with no sign up and no pressure. Put a build together and tell me how much you want to spend. When you&rsquo;re happy with it, just hit &ldquo;Request This Build&rdquo; when you&rsquo;re done and I&rsquo;ll take it from there.</p>
     <p style="margin-top:.75rem;">One thing worth knowing: you&rsquo;ll need to order the parts yourself, since I handle the building rather than the shopping. Not sure what to get or how? Just let me know and I&rsquo;ll walk you through it.</p>
     <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1.25rem;" onclick="document.getElementById('heads-up-modal').remove()">I Understand, Let&rsquo;s Build &#8594;</button>
   </div>
@@ -45,7 +45,7 @@
       <div class="uc-note">Video editing, streaming, photo work. CPU cores, fast RAM, and plenty of storage.</div>
     </div>
     <div class="uc-card" data-uc="ai" onclick="pickUC(this)">
-      <div class="hot-badge">&#128293; Trending 2026</div>
+      <div class="hot-badge">&#128293; Trending</div>
       <div class="uc-icon">&#129302;</div>
       <div class="uc-title">AI &amp; Productivity</div>
       <div class="uc-note">Local LLMs, Stable Diffusion, AI art tools. VRAM and processing power are everything.</div>
@@ -67,7 +67,7 @@
     <button class="tier-btn" data-tier="high" onclick="setTier(this)">High-End</button>
     <button class="tier-btn" data-tier="ultra" onclick="setTier(this)">Ultra</button>
   </div>
-  <div class="tier-desc" id="tier-desc">Mid-Range: ~$1,450-$2,200 total for gaming builds (creator and AI builds run higher). 1080p maxed, solid 1440p, smooth high framerates. The sweet spot for most gamers.</div>
+  <div class="tier-desc" id="tier-desc">Mid-Range: 1080p maxed, solid 1440p, smooth high framerates. The sweet spot for most gamers.</div>
   <div id="rec-banner" style="display:none;background:rgba(252,238,10,.07);border:1px solid rgba(252,238,10,.28);border-radius:8px;padding:.7rem 1rem;margin-top:.5rem;font-size:.82rem;color:var(--sub);gap:.65rem;align-items:flex-start;line-height:1.5;"></div>
 
   <div class="prog-wrap">
@@ -96,7 +96,7 @@
           <span class="csec-chev open" id="chev-gpu">&#9660;</span>
         </div>
         <div class="csec-body open" id="body-gpu">
-          <p class="cdesc">The GPU is the heart of gaming and visual work. It pushes pixels to your monitor. More VRAM = more detail, higher resolution, and better longevity. The number after the name (8GB, 16GB) is VRAM. Don&rsquo;t go below 8GB in 2026.</p>
+          <p class="cdesc">The GPU is the heart of gaming and visual work. It pushes pixels to your monitor. More VRAM = more detail, higher resolution, and better longevity. The number after the name (8GB, 16GB) is VRAM. Don&rsquo;t go below 8GB today.</p>
           <div class="opts-grid" id="opts-gpu"></div>
         </div>
       </div>
@@ -156,7 +156,7 @@
           <span class="csec-chev" id="chev-storage">&#9660;</span>
         </div>
         <div class="csec-body" id="body-storage">
-          <p class="cdesc">Brand matters. Samsung and WD are the gold standards for reliability and warranty. Kingston NV3 is solid for budget. Avoid no-name drives for your primary drive. Options are grouped by capacity. <strong style="color:var(--ylw)">Note: SSD prices are elevated in 2026</strong> due to the same NAND flash shortage driving up RAM. Verify current price before ordering.</p>
+          <p class="cdesc">Brand matters. Samsung and WD are the gold standards for reliability and warranty. Kingston NV3 is solid for budget. Avoid no-name drives for your primary drive. Options are grouped by capacity.</p>
           <div id="storage-groups"></div>
         </div>
       </div>
@@ -171,7 +171,7 @@
           <span class="csec-chev" id="chev-case">&#9660;</span>
         </div>
         <div class="csec-body" id="body-case">
-          <p class="cdesc">The case houses everything and affects airflow, size, and looks. These are the most popular picks for 2026. Select one from the dropdown below.</p>
+          <p class="cdesc">The case houses everything and affects airflow, size, and looks. These are the most popular picks. Select one from the dropdown below.</p>
           <div id="dd-case"></div>
         </div>
       </div>
@@ -238,27 +238,25 @@
     <div>
       <div id="era-box" class="era-box" style="display:none;"></div>
       <div class="pp">
-        <div class="pp-title">Your Build Estimate</div>
+        <div class="pp-title">Your Build</div>
         <div id="pp-rows">
-          <div class="pp-row"><span class="pp-lbl">GPU</span><span class="pp-val dim" id="pp-gpu">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">CPU</span><span class="pp-val dim" id="pp-cpu">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">Motherboard</span><span class="pp-val dim" id="pp-mobo">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">RAM</span><span class="pp-val dim" id="pp-ram">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">Storage</span><span class="pp-val dim" id="pp-storage">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">Case</span><span class="pp-val dim" id="pp-case">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">PSU</span><span class="pp-val dim" id="pp-psu">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">CPU Cooler</span><span class="pp-val dim" id="pp-cooler">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">Case Fans</span><span class="pp-val dim" id="pp-fans">N/A</span></div>
-          <div class="pp-row"><span class="pp-lbl">Thermal paste &amp; misc</span><span class="pp-val" id="pp-base">N/A</span></div>
+          <div class="pp-row"><span class="pp-lbl">GPU</span><span class="pp-val dim" id="pp-gpu">Not selected</span></div>
+          <div class="pp-row"><span class="pp-lbl">CPU</span><span class="pp-val dim" id="pp-cpu">Not selected</span></div>
+          <div class="pp-row"><span class="pp-lbl">Motherboard</span><span class="pp-val dim" id="pp-mobo">Not selected</span></div>
+          <div class="pp-row"><span class="pp-lbl">RAM</span><span class="pp-val dim" id="pp-ram">Not selected</span></div>
+          <div class="pp-row"><span class="pp-lbl">Storage</span><span class="pp-val dim" id="pp-storage">Not selected</span></div>
+          <div class="pp-row"><span class="pp-lbl">Case</span><span class="pp-val dim" id="pp-case">Not selected</span></div>
+          <div class="pp-row"><span class="pp-lbl">PSU</span><span class="pp-val dim" id="pp-psu">Not selected</span></div>
+          <div class="pp-row"><span class="pp-lbl">CPU Cooler</span><span class="pp-val dim" id="pp-cooler">Not selected</span></div>
+          <div class="pp-row"><span class="pp-lbl">Case Fans</span><span class="pp-val dim" id="pp-fans">Not selected</span></div>
         </div>
-        <div class="pp-total">
-          <span class="pp-total-lbl">Estimated Total</span>
-          <span class="pp-total-val" id="pp-total">TBD</span>
+        <div class="fg pp-budget">
+          <label for="budget-input">How much are you willing to spend on this PC?</label>
+          <input type="text" id="budget-input" inputmode="decimal" maxlength="40" placeholder="e.g. $1,500" autocomplete="off" oninput="ST.budget=this.value.trim()">
+          <p class="pp-note" style="margin:0;">Tell me your budget and I&rsquo;ll tell you exactly what it can get you, parts and all.</p>
         </div>
-        <div class="pp-os">&#9888;&#65039; <b>Windows 11 not included</b> (~$100-140). Linux is free. Ask us about it.</div>
-        <p class="pp-note">All prices are <strong>estimates only</strong>, verified October 2026. Assembly fee not included. Tower only, no monitor or peripherals. Always confirm on PCPartPicker before ordering.</p>
-        <p class="pp-note" style="color:var(--ylw);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:6px;padding:.5rem .75rem;margin-top:.5rem;">[!] <strong>RAM, SSD, and GPU prices are elevated in 2026</strong> due to a global NAND/memory shortage driven by AI data center demand. DDR5 kits are roughly 4-5x their 2025 lows, NVMe SSDs are up 40-60%+, and many NVIDIA cards are selling 25-145% over MSRP. AMD cards are holding up better. Verify on PCPartPicker before ordering.</p>
-        <p class="pp-upd"><a href="https://pcpartpicker.com/trends/price/memory/" target="_blank" style="color:var(--cyan);font-size:.68rem;text-decoration:none;">See live RAM price trends &#8599;</a></p>
+        <div class="pp-os">&#9888;&#65039; <b>Windows 11 not included.</b> Linux is free. Ask us about it.</div>
+        <p class="pp-note">Tower only, no monitor or peripherals. Assembly labor is separate.</p>
         <div class="pp-actions">
           <button class="btn btn-green" onclick="goToContact()" style="width:100%;justify-content:center;">Request This Build &#8594;</button>
           <button class="btn" onclick="printPartsList()" style="width:100%;justify-content:center;background:var(--magenta);color:#fff;border-color:var(--magenta);">&#128438; Print / Save Parts List</button>
@@ -293,14 +291,14 @@
     <h2 class="sec-title">Your PC Build <span>Checklist</span></h2>
     <p class="sec-sub">The builder covers the tower. Don&rsquo;t forget these extras.</p>
     <div class="cl-grid">
-      <div class="cl-item"><span class="cl-icon">&#128250;</span><div><div class="cl-name">Monitor</div><div class="cl-price">~$150-500 &middot; 1080p for budget, 1440p for mid+</div></div></div>
-      <div class="cl-item"><span class="cl-icon">&#9000;</span><div><div class="cl-name">Keyboard</div><div class="cl-price">~$30-150 &middot; Membrane budget, mechanical preferred</div></div></div>
-      <div class="cl-item"><span class="cl-icon">&#128432;</span><div><div class="cl-name">Mouse</div><div class="cl-price">~$25-100 &middot; Any USB mouse works to start</div></div></div>
-      <div class="cl-item"><span class="cl-icon">&#127911;</span><div><div class="cl-name">Headset / Speakers</div><div class="cl-price">~$30-200 &middot; Don&rsquo;t sleep on audio</div></div></div>
-      <div class="cl-item"><span class="cl-icon">&#127760;</span><div><div class="cl-name">WiFi Adapter</div><div class="cl-price">~$25-60 &middot; Many mobos lack built-in WiFi. Check first</div></div></div>
-      <div class="cl-item"><span class="cl-icon">&#128421;</span><div><div class="cl-name">Monitor Cable</div><div class="cl-price">~$10-30 &middot; DisplayPort preferred for gaming</div></div></div>
-      <div class="cl-item"><span class="cl-icon">&#128190;</span><div><div class="cl-name">Windows 11</div><div class="cl-price">~$100-140 &middot; Or ask us about Linux (free)</div></div></div>
-      <div class="cl-item"><span class="cl-icon">&#128432;</span><div><div class="cl-name">Mousepad</div><div class="cl-price">~$15-50 &middot; Large desk pad makes a real difference</div></div></div>
+      <div class="cl-item"><span class="cl-icon">&#128250;</span><div><div class="cl-name">Monitor</div><div class="cl-price">1080p for budget, 1440p for mid+</div></div></div>
+      <div class="cl-item"><span class="cl-icon">&#9000;</span><div><div class="cl-name">Keyboard</div><div class="cl-price">Membrane budget, mechanical preferred</div></div></div>
+      <div class="cl-item"><span class="cl-icon">&#128432;</span><div><div class="cl-name">Mouse</div><div class="cl-price">Any USB mouse works to start</div></div></div>
+      <div class="cl-item"><span class="cl-icon">&#127911;</span><div><div class="cl-name">Headset / Speakers</div><div class="cl-price">Don&rsquo;t sleep on audio</div></div></div>
+      <div class="cl-item"><span class="cl-icon">&#127760;</span><div><div class="cl-name">WiFi Adapter</div><div class="cl-price">Many mobos lack built-in WiFi. Check first</div></div></div>
+      <div class="cl-item"><span class="cl-icon">&#128421;</span><div><div class="cl-name">Monitor Cable</div><div class="cl-price">DisplayPort preferred for gaming</div></div></div>
+      <div class="cl-item"><span class="cl-icon">&#128190;</span><div><div class="cl-name">Windows 11</div><div class="cl-price">Or ask us about Linux (free)</div></div></div>
+      <div class="cl-item"><span class="cl-icon">&#128432;</span><div><div class="cl-name">Mousepad</div><div class="cl-price">Large desk pad makes a real difference</div></div></div>
     </div>
   </div>
 </section>
@@ -314,12 +312,12 @@
 <script>
 'use strict';
 const ST = {
-  tier:'mid', uc:null,
+  tier:'mid', uc:null, budget:'',
   sel:{gpu:null,cpu:null,mobo:null,ram:null,storage:null,case:null,psu:null,cooler:null,fans:null}
 };
 
 function $(id){return document.getElementById(id);}
-function fmtP(lo,hi){return '$'+lo.toLocaleString()+'-$'+hi.toLocaleString();}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function showToast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2800);}
 
 function renderCat(cat){
@@ -334,8 +332,8 @@ function renderCat(cat){
     if(item.rt==='Bronze')tag='<span class="opt-tag tag-brnz">Bronze</span> ';
     if(item.rt==='Gold')tag='<span class="opt-tag tag-gold">Gold</span> ';
     if(item.rt==='Platinum')tag='<span class="opt-tag tag-plat">Platinum</span> ';
-    var pcpLink=item.pcp?'<a href="'+item.pcp+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="opt-pcp">Check price &#8599;</a>':'';
-    return '<button class="opt'+(isSel?' sel':'')+'" data-cat="'+cat+'" data-idx="'+i+'" onclick="selectOpt(this)"><div class="opt-check">&#10003; Selected</div>'+tag+'<div class="opt-name">'+item.n+'</div><div class="opt-price">~'+fmtP(item.lo,item.hi)+'</div><div class="opt-note">'+item.s+'</div>'+pcpLink+'</button>';
+    var pcpLink=item.pcp?'<a href="'+item.pcp+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="opt-pcp">See it on PCPartPicker &#8599;</a>':'';
+    return '<button class="opt'+(isSel?' sel':'')+'" data-cat="'+cat+'" data-idx="'+i+'" onclick="selectOpt(this)"><div class="opt-check">&#10003; Selected</div>'+tag+'<div class="opt-name">'+item.n+'</div><div class="opt-note">'+item.s+'</div>'+pcpLink+'</button>';
   }).join('');
 }
 
@@ -355,8 +353,8 @@ function renderStorage(){
     items.forEach(function(item){
       var realIdx=DATA.storage.indexOf(item);
       var isSel=ST.sel.storage&&ST.sel.storage.n===item.n;
-      var pcpS=item.pcp?'<a href="'+item.pcp+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="opt-pcp">Check price &#8599;</a>':'';
-      html+='<button class="opt'+(isSel?' sel':'')+'" data-cat="storage" data-idx="'+realIdx+'" onclick="selectOpt(this)"><div class="opt-check">&#10003; Selected</div><div class="opt-name">'+item.n+'</div><div class="opt-price">~'+fmtP(item.lo,item.hi)+'</div><div class="opt-note">'+item.s+'</div>'+pcpS+'</button>';
+      var pcpS=item.pcp?'<a href="'+item.pcp+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="opt-pcp">See it on PCPartPicker &#8599;</a>':'';
+      html+='<button class="opt'+(isSel?' sel':'')+'" data-cat="storage" data-idx="'+realIdx+'" onclick="selectOpt(this)"><div class="opt-check">&#10003; Selected</div><div class="opt-name">'+item.n+'</div><div class="opt-note">'+item.s+'</div>'+pcpS+'</button>';
     });
     html+='</div></div>';
   });
@@ -374,9 +372,9 @@ function renderDropdown(cat){
   var label=cat==='case'?'a case':'a fan pack';
   var opts='<option value="-1">Choose '+label+'...</option>';
   items.forEach(function(item,i){
-    opts+='<option value="'+i+'"'+(selIdx===i?' selected':'')+'>'+item.n+' (~$'+item.lo+'-$'+item.hi+')</option>';
+    opts+='<option value="'+i+'"'+(selIdx===i?' selected':'')+'>'+item.n+'</option>';
   });
-  var pickHtml=sel?'<div class="dd-pick">&#10003; '+sel.n+' <span style="font-size:.72rem;color:var(--mut)">~$'+sel.lo+'-$'+sel.hi+'</span><br><span style="font-size:.72rem;color:var(--sub)">'+sel.s+'</span></div>':'';
+  var pickHtml=sel?'<div class="dd-pick">&#10003; '+sel.n+'<br><span style="font-size:.72rem;color:var(--sub)">'+sel.s+'</span></div>':'';
   wrap.innerHTML='<select class="dd-sel" onchange="selectDrop(\''+cat+'\',parseInt(this.value))">'+opts+'</select>'+pickHtml;
 }
 
@@ -394,7 +392,7 @@ function selectDrop(cat,idx){
   renderDropdown(cat);
   updateHeader(cat);
   updateProgress();
-  updatePrice();
+  updateSummary();
   checkCompat();
 }
 
@@ -404,7 +402,7 @@ function renderAll(){
   renderStorage();
   ['gpu','cpu','mobo','ram','storage','case','psu','cooler','fans'].forEach(updateHeader);
   updateProgress();
-  updatePrice();
+  updateSummary();
   checkCompat();
 }
 
@@ -426,7 +424,7 @@ function selectOpt(btn){
   if(cat!=='storage'){renderCat(cat);}else{renderStorage();}
   updateHeader(cat);
   updateProgress();
-  updatePrice();
+  updateSummary();
   checkCompat();
 }
 
@@ -461,7 +459,7 @@ function updateHeader(cat){
   if(!el)return;
   var sel=ST.sel[cat];
   if(sel){
-    el.innerHTML=sel.n+' (~$'+sel.lo+'-$'+sel.hi+') <span style="font-size:.65rem;color:var(--mut);font-weight:400">&middot; click to change</span>';
+    el.innerHTML=sel.n+' <span style="font-size:.65rem;color:var(--mut);font-weight:400">&middot; click to change</span>';
     el.className='csec-sel';
   }else{
     el.textContent='Not selected';
@@ -475,27 +473,13 @@ function updateProgress(){
   $('prog-fill').style.width=((done/9)*100)+'%';
 }
 
-function updatePrice(){
-  var tLo=0,tHi=0;
-  var base=BASE[ST.tier];
-  var keys=['gpu','cpu','mobo','ram','storage','case','psu','cooler','fans'];
-  var ppIds={gpu:'pp-gpu',cpu:'pp-cpu',mobo:'pp-mobo',ram:'pp-ram',storage:'pp-storage',case:'pp-case',psu:'pp-psu',cooler:'pp-cooler',fans:'pp-fans'};
-  keys.forEach(function(k){
-    var el=$(ppIds[k]);
+function updateSummary(){
+  CATS.forEach(function(k){
+    var el=$('pp-'+k);
     var sel=ST.sel[k];
-    if(sel){
-      el.innerHTML='~'+fmtP(sel.lo,sel.hi);
-      el.className='pp-val grn';
-      tLo+=sel.lo;tHi+=sel.hi;
-    }else{
-      el.innerHTML='N/A';
-      el.className='pp-val dim';
-    }
+    el.textContent=sel?sel.n:'Not selected';
+    el.className=sel?'pp-val grn':'pp-val dim';
   });
-  $('pp-base').innerHTML='~'+fmtP(base.lo,base.hi);
-  tLo+=base.lo;tHi+=base.hi;
-  if(tLo>base.lo){$('pp-total').innerHTML='~'+fmtP(tLo,tHi);}
-  else{$('pp-total').innerHTML='TBD';}
   updateEra();
 }
 
@@ -635,6 +619,7 @@ function goToContact(){
   var params=new URLSearchParams();
   params.set('tier',ST.tier);
   if(ST.uc)params.set('uc',ST.uc);
+  if(ST.budget)params.set('budget',ST.budget);
   CATS.forEach(function(c){if(ST.sel[c])params.set(c,ST.sel[c].n);});
   window.location.href='request.html?'+params.toString();
 }
@@ -645,8 +630,7 @@ function printPartsList(){
   CATS.forEach(function(c){
     var sel=ST.sel[c];
     if(sel){
-      var pr=sel.lo&&sel.hi?'~$'+sel.lo.toLocaleString()+'-$'+sel.hi.toLocaleString():'';
-      parts.push({cat:LBLS[c]||c,name:sel.n,price:pr,pcp:sel.pcp||''});
+      parts.push({cat:LBLS[c]||c,name:sel.n,pcp:sel.pcp||''});
     }
   });
   if(parts.length===0){showToast('Select some parts first!');return;}
@@ -658,7 +642,7 @@ function printPartsList(){
   h+='table{width:100%;border-collapse:collapse;margin-bottom:1.5rem;}';
   h+='th{text-align:left;font-size:.72rem;color:#888;text-transform:uppercase;letter-spacing:.06em;padding:.5rem .75rem;border-bottom:2px solid #e0e0e0;}';
   h+='td{padding:.65rem .75rem;border-bottom:1px solid #f0f0f0;font-size:.9rem;vertical-align:top;}';
-  h+='.c{color:#666;font-size:.8rem;width:170px;}.p{text-align:right;font-weight:700;color:#0070cc;white-space:nowrap;width:130px;}';
+  h+='.c{color:#666;font-size:.8rem;width:170px;}.bud{font-size:.95rem;margin-bottom:1.25rem;}';
   h+='a{color:#888;font-size:.72rem;text-decoration:none;}';
   h+='.warn{background:#fffbeb;border:1px solid #e8c840;border-radius:8px;padding:.85rem 1rem;font-size:.83rem;color:#7c5a00;margin-bottom:1.25rem;line-height:1.6;}';
   h+='.warn b{color:#5a3f00;}';
@@ -667,15 +651,16 @@ function printPartsList(){
   h+='@media print{.pbtn{display:none;}}';
   h+='</style></head><body>';
   h+='<h1>Parts List · Netrunner Builds</h1>';
-  h+='<div class="meta">Generated '+date+' &nbsp;&bull;&nbsp; %%PHONE%% &nbsp;&bull;&nbsp; %%SITE_URL%%</div>';
+  h+='<div class="meta">Generated '+date+' &nbsp;&bull;&nbsp; %%EMAIL%% &nbsp;&bull;&nbsp; %%SITE_URL%%</div>';
   h+='<button class="pbtn" onclick="window.print()">&#128438; Print / Save as PDF</button>';
-  h+='<table><thead><tr><th>Component</th><th>Part</th><th style="text-align:right">Est. Price</th></tr></thead><tbody>';
+  h+='<table><thead><tr><th>Component</th><th>Part</th></tr></thead><tbody>';
   parts.forEach(function(p){
-    h+='<tr><td class="c">'+p.cat+'</td><td><b>'+p.name+'</b>'+(p.pcp?'<br><a href="'+p.pcp+'" target="_blank">Check current price &#8599;</a>':'')+'</td><td class="p">'+p.price+'</td></tr>';
+    h+='<tr><td class="c">'+p.cat+'</td><td><b>'+p.name+'</b>'+(p.pcp?'<br><a href="'+p.pcp+'" target="_blank">See it on PCPartPicker &#8599;</a>':'')+'</td></tr>';
   });
   h+='</tbody></table>';
-  h+='<div class="warn"><b>Please read before you shop:</b><br>These are the parts for your custom PC build. You purchase the parts yourself (Amazon, Newegg, or Micro Center). Netrunner Builds handles assembly, cable management, stress testing, and on-site installation only. Labor fee is separate. Prices are estimates and may vary. Always confirm before ordering.</div>';
-  h+='<div class="ft">Assembled by Ismael Ruiz &bull; Marine Veteran &bull; %%CITY%%, %%STATE%% &bull; %%PHONE%%</div>';
+  if(ST.budget)h+='<div class="bud"><b>Budget:</b> '+esc(ST.budget)+'</div>';
+  h+='<div class="warn"><b>Please read before you shop:</b><br>These are the parts for your custom PC build. You purchase the parts yourself (Amazon, Newegg, or Micro Center). Netrunner Builds handles assembly, cable management, stress testing, and on-site installation only. Labor fee is separate. Not sure everything fits your budget? Send me the list and I&rsquo;ll check it for you.</div>';
+  h+='<div class="ft">Assembled by Ismael Ruiz &bull; Marine Veteran &bull; %%CITY%%, %%STATE%% &bull; %%EMAIL%%</div>';
   h+='</body></html>';
   var w=window.open('','_blank');
   if(w){w.document.write(h);w.document.close();}else{showToast('Allow pop-ups to open the parts list.');}
@@ -768,6 +753,8 @@ function loadFromURL(){
   var tier=p.get('tier');
   var uc=p.get('uc');
   var fromQuiz=p.get('from_quiz')==='1';
+  var bud=p.get('budget');
+  if(bud){ST.budget=bud.slice(0,40);var bi=$('budget-input');if(bi)bi.value=ST.budget;}
 
   if(tier&&['budget','mid','high','ultra'].includes(tier)){
     ST.tier=tier;

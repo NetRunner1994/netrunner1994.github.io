@@ -32,7 +32,7 @@
 <nav>
   <div class="nav-i">
     <a href="index.html" class="nav-logo"><img src="netrunner_logo.webp" alt="Netrunner Builds" style="height:32px;width:32px;object-fit:contain;border-radius:6px;margin-right:.45rem;vertical-align:middle;" width="32" height="32" decoding="async">Netrunner<span style="color:var(--cyan)"> Builds</span></a>
-    <a href="tel:9723917153" class="nav-phone">&#128222; (972) 391-7153</a>
+    <a href="mailto:cadidts17@gmail.com?subject=Netrunner%20Builds%20Inquiry" class="nav-phone">&#9993;&#65039; cadidts17@gmail.com</a>
     <button class="nav-burger" id="nav-burger" onclick="toggleNav()" aria-label="Toggle navigation menu">&#9776;</button>
     <ul class="nav-links" role="list">
       <li><a href="index.html" >Home</a></li>
@@ -79,6 +79,11 @@
           <option value="question">I have a question</option>
           <option value="other">Something else</option>
         </select>
+      </div>
+      <div class="fg">
+        <label for="fbudget" id="fbudget-lbl">How much are you willing to spend?</label>
+        <input type="text" name="budget" id="fbudget" inputmode="decimal" maxlength="40" placeholder="e.g. $1,500 (or &ldquo;not sure&rdquo;)" autocomplete="off">
+        <span style="font-size:.74rem;color:var(--mut);">Give me a number and I&rsquo;ll tell you exactly what it can get you.</span>
       </div>
       <div class="form-grid">
         <div class="fg">
@@ -130,8 +135,8 @@
   <div class="ft-i">
     <div>
       <div class="ft-brand"><img src="netrunner_logo.webp" alt="Netrunner Builds" style="height:28px;width:28px;object-fit:contain;border-radius:5px;margin-right:.4rem;vertical-align:middle;" width="28" height="28" decoding="async" loading="lazy">Netrunner<span style="color:var(--cyan)"> Builds</span></div>
-      <div class="ft-tag">Custom PC builds out of Melissa, TX. Veteran owned, one person operation. I come to you, build it, test it, and actually answer my phone after.</div>
-      <a href="tel:+19723917153" class="ft-phone">&#128222; (972) 391-7153</a>
+      <div class="ft-tag">Custom PC builds out of Melissa, TX. Veteran owned, one person operation. I come to you, build it, test it, and actually answer my messages after.</div>
+      <a href="mailto:cadidts17@gmail.com?subject=Netrunner%20Builds%20Inquiry" class="ft-phone">&#9993;&#65039; cadidts17@gmail.com</a>
       <div class="pay-badges"><span class="pay-b">Zelle</span><span class="pay-b">Venmo</span><span class="pay-b">PayPal</span><span class="pay-b">Cash</span></div>
     </div>
     <div class="ft-col">
@@ -159,7 +164,7 @@
     </div>
   </div>
   <div class="ft-bot">
-    <span>&copy; 2026 Netrunner Builds &middot; Melissa, TX</span>
+    <span>&copy; <span class="cur-year">2026</span> Netrunner Builds &middot; Melissa, TX</span>
     <span>&#127482;&#127480; Proudly serving North Texas</span>
   </div>
 </footer>
@@ -172,8 +177,13 @@
 var CATS=['gpu','cpu','mobo','ram','storage','case','psu','cooler','fans'];
 var LABELS={gpu:'GPU',cpu:'CPU',mobo:'Motherboard',ram:'RAM',storage:'Storage','case':'Case',psu:'PSU',cooler:'CPU Cooler',fans:'Case Fans'};
 
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
 function updateContactContext(val){
   document.getElementById('hid-type').value=val;
+  var need=(val==='build'||val==='upgrade');
+  document.getElementById('fbudget').required=need;
+  document.getElementById('fbudget-lbl').textContent='How much are you willing to spend?'+(need?' *':'');
 }
 
 function loadFromURL(){
@@ -181,8 +191,10 @@ function loadFromURL(){
   var type=p.get('type');
   var tier=p.get('tier');
   var promo=p.get('promo');
+  var budget=p.get('budget');
   var rows=[];
   var parts=[];
+  if(budget)document.getElementById('fbudget').value=budget.slice(0,40);
 
   if(promo==='laborday2026'){
     var pn=document.getElementById('promo-note');
@@ -214,16 +226,16 @@ function loadFromURL(){
     if(cr2){cr2.value='build';updateContactContext('build');}
     var uc=p.get('uc');
     if(uc){
-      rows.push('<div class="summ-row"><span>Use Case</span><span class="summ-val">'+uc.charAt(0).toUpperCase()+uc.slice(1)+'</span></div>');
+      rows.push('<div class="summ-row"><span>Use Case</span><span class="summ-val">'+esc(uc.charAt(0).toUpperCase()+uc.slice(1))+'</span></div>');
       parts.push('Use Case: '+uc);
       document.getElementById('hid-uc').value=uc;
     }
-    rows.push('<div class="summ-row"><span>Budget Tier</span><span class="summ-val">'+tier.charAt(0).toUpperCase()+tier.slice(1)+'</span></div>');
+    rows.push('<div class="summ-row"><span>Build Level</span><span class="summ-val">'+esc(tier.charAt(0).toUpperCase()+tier.slice(1))+'</span></div>');
     parts.push('Tier: '+tier);
     CATS.forEach(function(c){
       var v=p.get(c);
       if(v){
-        rows.push('<div class="summ-row"><span>'+LABELS[c]+'</span><span class="summ-val">'+v+'</span></div>');
+        rows.push('<div class="summ-row"><span>'+LABELS[c]+'</span><span class="summ-val">'+esc(v)+'</span></div>');
         parts.push(LABELS[c]+': '+v);
       }
     });
@@ -248,13 +260,13 @@ function handleSubmit(e){
       }else{
         btn.disabled=false;
         btn.textContent='Send It →';
-        alert('Something went wrong. Please call us at (972) 391-7153.');
+        alert('Something went wrong. Please email me at cadidts17@gmail.com.');
       }
     })
     .catch(function(){
       btn.disabled=false;
       btn.textContent='Send It →';
-      alert('Could not send. Please call us at (972) 391-7153.');
+      alert('Could not send. Please email me at cadidts17@gmail.com.');
     });
 }
 

@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'netrunner-v3';
+var CACHE = 'netrunner-v4';
 var PRECACHE = [
   '/',
   '/index.html',
