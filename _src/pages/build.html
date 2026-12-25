@@ -651,7 +651,7 @@ function printPartsList(){
   h+='@media print{.pbtn{display:none;}}';
   h+='</style></head><body>';
   h+='<h1>Parts List · Netrunner Builds</h1>';
-  h+='<div class="meta">Generated '+date+' &nbsp;&bull;&nbsp; %%EMAIL%% &nbsp;&bull;&nbsp; %%SITE_URL%%</div>';
+  h+='<div class="meta">Generated '+date+' &nbsp;&bull;&nbsp; %%SITE_URL%%</div>';
   h+='<button class="pbtn" onclick="window.print()">&#128438; Print / Save as PDF</button>';
   h+='<table><thead><tr><th>Component</th><th>Part</th></tr></thead><tbody>';
   parts.forEach(function(p){
@@ -660,7 +660,7 @@ function printPartsList(){
   h+='</tbody></table>';
   if(ST.budget)h+='<div class="bud"><b>Budget:</b> '+esc(ST.budget)+'</div>';
   h+='<div class="warn"><b>Please read before you shop:</b><br>These are the parts for your custom PC build. You purchase the parts yourself (Amazon, Newegg, or Micro Center). Netrunner Builds handles assembly, cable management, stress testing, and on-site installation only. Labor fee is separate. Not sure everything fits your budget? Send me the list and I&rsquo;ll check it for you.</div>';
-  h+='<div class="ft">Assembled by Ismael Ruiz &bull; Marine Veteran &bull; %%CITY%%, %%STATE%% &bull; %%EMAIL%%</div>';
+  h+='<div class="ft">Assembled by Ismael Ruiz &bull; Marine Veteran &bull; %%CITY%%, %%STATE%% &bull; %%SITE_URL%%/request.html</div>';
   h+='</body></html>';
   var w=window.open('','_blank');
   if(w){w.document.write(h);w.document.close();}else{showToast('Allow pop-ups to open the parts list.');}

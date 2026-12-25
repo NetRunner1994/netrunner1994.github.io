@@ -200,13 +200,13 @@ function handleSubmit(e){
       }else{
         btn.disabled=false;
         btn.textContent='Send It →';
-        alert('Something went wrong. Please email me at %%EMAIL%%.');
+        alert('Something went wrong. Please try again in a few minutes.');
       }
     })
     .catch(function(){
       btn.disabled=false;
       btn.textContent='Send It →';
-      alert('Could not send. Please email me at %%EMAIL%%.');
+      alert('Could not send. Check your internet connection and try again.');
     });
 }
 
